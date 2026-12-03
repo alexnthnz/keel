@@ -12,7 +12,7 @@ Actively build and sharpen the project's domain model as you design. This is the
 <!-- keel edit: storage. Upstream writes GLOSSARY.md, GLOSSARY-MAP.md and docs/adr/. keel writes the project's decision store and creates none of those files. -->
 ## Where it lives
 
-**keel edit.** Never create `GLOSSARY.md`, `GLOSSARY-MAP.md` or ADR files. Glossary terms and decisions live in the project's decision store. Read `.claude/keel-bindings.md` first, as [`../lead/conventions.md`](../lead/conventions.md) says. Its `Decision store` section names how the store is reached, where terms and decisions are kept, and how to search and write. Load the tools it names before you use them.
+**keel edit.** Never create `GLOSSARY.md`, `GLOSSARY-MAP.md` or ADR files. Glossary terms and decisions live in the project's decision store. Read `.claude/keel-bindings.md` first, as [`../lead/conventions.md`](../lead/conventions.md) says. Its `Decision store` section names how the store is reached (the `Reached through` line), where terms and decisions are kept, and how to search and write. Load the tools it names before you use them.
 
 | What | Where |
 |---|---|
