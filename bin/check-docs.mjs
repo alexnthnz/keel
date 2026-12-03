@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks README.md and docs/guide/*.md against keel's skill tree so structural
+// Checks README.md and docs/guide/*.md against keel's skill tree, and scans the markdown for vendor and person names, so
 // doc drift fails CI. Idea credit: pstack's scripts/check-pstack-docs.mjs (not copied).
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -224,6 +224,48 @@ function checkModels(tree, doc) {
   return out;
 }
 
+// keel names no tracker vendor, memory vendor or person. Each project binds its own
+// in .claude/keel-bindings.md. UPSTREAM.md and THIRD_PARTY_NOTICES.md record history
+// and credits, so they stay out of the scan.
+const FORBIDDEN_NAMES = [
+  [/\bLinear\b|\blinear (?:documents?|tickets?|issues?|projects?|teams?|boards?)\b/, "Linear"],
+];
+
+function markdownFiles(dir) {
+  const out = [];
+  for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+    if (entry.name === "node_modules") continue;
+    const rel = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) {
+      out.push(...markdownFiles(rel));
+    } else if (entry.name.endsWith(".md")) out.push(rel);
+  }
+  return out;
+}
+
+function checkNames() {
+  const files = [
+    ...markdownFiles("skills"),
+    ...markdownFiles("agents"),
+    ...markdownFiles("codex"),
+    ...markdownFiles("docs/guide"),
+    ...markdownFiles(".github"),
+    "README.md",
+    "ROADMAP.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+  ];
+  const out = [];
+  for (const doc of files.map(loadDoc)) {
+    for (const l of doc.lines) {
+      for (const [pattern, name] of FORBIDDEN_NAMES) {
+        if (pattern.test(l.text)) out.push(finding(doc, l.n, `names ${name}, so say the role and let .claude/keel-bindings.md bind it`));
+      }
+    }
+  }
+  return { files, findings: out };
+}
+
 const CHECKS = [checkSlashCommands, checkLinks, checkCounts, checkReadmeTables, checkAgents, checkModels];
 
 function unnamedCommands(tree, guideDocs) {
@@ -233,11 +275,12 @@ function unnamedCommands(tree, guideDocs) {
 
 const tree = buildTree();
 const docs = ["README.md", ...stems("docs/guide", ".md").map((s) => `docs/guide/${s}.md`)].map(loadDoc);
-const findings = docs.flatMap((doc) => CHECKS.flatMap((check) => check(tree, doc)));
+const names = checkNames();
+const findings = [...docs.flatMap((doc) => CHECKS.flatMap((check) => check(tree, doc))), ...names.findings];
 
 console.log(
   `${tree.skills.length} skills (${tree.commands.length} commands, ${tree.principles.length} principles), ` +
-    `${tree.playbooks.length} playbooks, ${tree.agents.length} agents; ${docs.length} docs read`,
+    `${tree.playbooks.length} playbooks, ${tree.agents.length} agents; ${docs.length} docs read, ${names.files.length} files scanned for vendor and person names`,
 );
 for (const f of findings) console.log(`FAIL ${f.file}:${f.line} ${f.message}`);
 const unnamed = unnamedCommands(tree, docs.filter((d) => d.file.startsWith("docs/guide/")));
