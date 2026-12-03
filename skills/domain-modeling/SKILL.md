@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: "Build and sharpen a project's domain model. Use when discussing codebase terminology, defining a glossary term, or recording a decision. Terms and decisions go to arcflux-memory. Use for /keel:domain-modeling."
+description: "Build and sharpen a project's domain model. Use when discussing codebase terminology, defining a glossary term, or recording a decision. Terms and decisions go to the project's decision store. Use for /keel:domain-modeling."
 disable-model-invocation: true
 ---
 <!-- Adapted from mattpocock/skills (MIT, https://github.com/mattpocock/skills), skills/engineering/domain-modeling at 6f7f783. Local edits are marked "keel edit". -->
@@ -9,29 +9,29 @@ disable-model-invocation: true
 
 Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing terms and decisions down the moment they crystallise. Merely reading the glossary for vocabulary is not this skill. This skill is for when you are changing the model.
 
-<!-- keel edit: storage. Upstream writes GLOSSARY.md, GLOSSARY-MAP.md and docs/adr/. keel writes arcflux-memory and creates none of those files. -->
+<!-- keel edit: storage. Upstream writes GLOSSARY.md, GLOSSARY-MAP.md and docs/adr/. keel writes the project's decision store, wherever its bindings place it. -->
 ## Where it lives
 
-**keel edit.** Never create `GLOSSARY.md`, `GLOSSARY-MAP.md` or ADR files. Glossary terms and decisions live in arcflux-memory. Load the tool schemas first with ToolSearch: `select:mcp__arcflux-memory__search_memory,mcp__arcflux-memory__remember,mcp__arcflux-memory__add_source,mcp__arcflux-memory__read_facts,mcp__arcflux-memory__read_source`.
+**keel edit.** Glossary terms and decisions live in the project's decision store and nowhere else. Create `GLOSSARY.md`, `GLOSSARY-MAP.md` or ADR files only when the bindings name files in the repo as the decision store, and then only at the paths its `Scopes` line gives. Read `.claude/keel-bindings.md` first, as [`../lead/conventions.md`](../lead/conventions.md) says. Its `Decision store` section names how the store is reached (the `Reached through` line), where terms and decisions are kept, and how to search and write. Load the tools it names before you use them.
 
-| What | Scope |
+| What | Where |
 |---|---|
-| Glossary terms | `org/arcflux/proj/<project>`, for example `org/arcflux/proj/oncall` |
-| Decisions | `org/arcflux/proj/<project>/decisions`, for example `org/arcflux/proj/oncall/decisions` |
+| Glossary terms | The terms scope from the bindings' `Scopes` line, for the project |
+| Decisions | The decisions scope from the same line, for the project |
 
-Scopes are paths with no trailing slash. A multi-context project uses one scope per context, `org/arcflux/proj/<project>/<context>`.
+A multi-context project keeps one scope for each context.
 
-**Read before you write.** Call `search_memory` with `query` (the term or decision) and `scope`. It returns current facts first, each with a quote, a trust label and a source, then passages. Set `history: true` to see past values and `related: true` for facts one relation away. Open a hit with `read_facts` or `read_source` before you treat it as settled.
+**Read before you write.** Search the store for the term or decision, in its scope, using the bindings' `Search and write` line. Look at current records first, then at history when the store keeps it. Open a hit in full before you treat it as settled.
 
-**Trust.** Everything you write is stored with `agent_note` trust and credited to your key's owner. It is never stored as the user's own words. A term is settled only when the user confirmed it in this session. Say so in the note, for example "Alex confirmed on <date>". The server cannot check that, so the note is the record.
+**Trust.** Everything you write is an agent's note, never the operator's own words. A term is settled only when the operator confirmed it in this session. Say so in the record, naming the operator from the bindings' `Name` line and the date, for example "<name> confirmed on <date>". The store cannot check that, so the record is the proof.
 
-Every write is one change and `undo_change` reverses it. When the brief says the run makes no memory writes, report the payload instead of sending it.
+Keep every write reversible where the store allows it. When the brief says the run makes no writes to the store, report the record instead of writing it.
 
 ## During the session
 
 ### Challenge against the glossary
 
-When the user uses a term that conflicts with a term in memory, call it out immediately. "Memory defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+When the user uses a term that conflicts with a term in the store, call it out immediately. "The store defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 
 ### Sharpen fuzzy language
 
@@ -47,15 +47,16 @@ When the user states how something works, check whether the code agrees. If you 
 
 ### Write a term when it resolves
 
-Capture each term as it resolves. Don't batch. Call `remember` with:
+Capture each term as it resolves. Don't batch. A term's record holds:
 
-- `scope`: the project scope.
-- `text`: the note, in plain words, that holds every quote you cite. Include who confirmed the term and when.
-- `claims`: one entry per fact. For the definition: `entity_type: "term"`, `entity_name` (the canonical term), `key: "definition"`, `value` (one or two sentences: what it IS, not what it does), `quote` (verbatim from `text`), `standing` (`agreed_design`, or `proposed` when unconfirmed). Put the words to avoid in a second claim with `key: "avoid"`.
-- `relations`: one per term the definition mentions. `subject_type: "term"`, `subject_name`, `type` (for example `part_of`), `object_type: "term"`, `object_name`, `quote`.
-- `declared_status` and `link`: pass them only when a merged pull request or a completed Linear issue confirms the term.
+- The canonical name.
+- A definition of one or two sentences that says what the term IS, not what it does.
+- The words to avoid.
+- The related terms.
+- Who confirmed it and when.
+- Whether it is agreed or proposed. Mark it agreed only when the operator confirmed it in this session.
 
-A quote the server cannot find in `text` is stored unchecked, so copy it exactly.
+When a merged pull request or a completed ticket confirms the term, link it in the record.
 
 Definition rules: be opinionated and pick one word per concept. Keep it to one or two sentences. Include only terms specific to this project, not general programming concepts. A term holds no implementation detail and no spec.
 
@@ -69,5 +70,13 @@ Record a decision only when all three hold:
 
 If any of the three is missing, skip it.
 
-Call `remember` with `scope` set to the `/decisions` scope. Put the context, the choice, the reason and the rejected options in `text`. Add a claim with `entity_type: "decision"`, `entity_name` (a short title), `key: "value"` (the choice) and `quote`, and a second claim with `key: "owner"` for who decided. To store a whole document, call `add_source` with `scope`, `title`, and `text` or a `link` to a Linear or GitHub item. A decision that supersedes an earlier one retires the old value with a claim of `kind: "remove"`, never a silent overwrite.
+A decision's record holds:
+
+- The context.
+- The choice.
+- The reason.
+- The rejected options.
+- Who decided.
+
+Write it to the decisions scope. To keep a whole document, store it with a link to its ticket or PR. A decision that supersedes an earlier one retires the old record. Never overwrite it silently.
 <!-- end keel edit -->
