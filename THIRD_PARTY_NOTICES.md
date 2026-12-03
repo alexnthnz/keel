@@ -75,7 +75,7 @@ SOFTWARE.
 - **Used for:** [`skills/grilling/SKILL.md`](./skills/grilling/SKILL.md), [`skills/domain-modeling/SKILL.md`](./skills/domain-modeling/SKILL.md),
   [`skills/wayfinder/SKILL.md`](./skills/wayfinder/SKILL.md), [`skills/to-spec/SKILL.md`](./skills/to-spec/SKILL.md) and
   [`skills/to-tickets/SKILL.md`](./skills/to-tickets/SKILL.md). `grilling` keeps the upstream text and adds one marked edit.
-  The other four are rewritten for arcflux-memory and Linear.
+  The other four are rewritten to name roles, with each project's tracker and decision store set in its own bindings file.
 
 ```
 MIT License

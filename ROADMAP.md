@@ -20,3 +20,4 @@ own know-how (skills in `.claude/skills/`); the method, the agents and the guard
   enforces.
 - Subagents live only as long as their session: move a session to the background with `/bg` before closing it.
 - Subagent concurrency stays at Claude Code's default of 20, because keel fans out in layers.
+- keel names no tracker, decision store or person. Each project binds its own in `.claude/keel-bindings.md`.
