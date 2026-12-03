@@ -228,7 +228,7 @@ function checkModels(tree, doc) {
 // in .claude/keel-bindings.md. UPSTREAM.md and THIRD_PARTY_NOTICES.md record history
 // and credits, so they stay out of the scan.
 const FORBIDDEN_NAMES = [
-  [/\blinear\b/i, "Linear"],
+  [/\bLinear\b|\blinear (?:documents?|tickets?|issues?|projects?|teams?|boards?)\b/, "Linear"],
   [/arcflux/i, "arcflux"],
   [/needs-alex/i, "needs-alex"],
   [/\bAlex\b/, "Alex"],
@@ -252,8 +252,11 @@ function checkNames() {
     ...markdownFiles("agents"),
     ...markdownFiles("codex"),
     ...markdownFiles("docs/guide"),
+    ...markdownFiles(".github"),
     "README.md",
     "ROADMAP.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
   ];
   const out = [];
   for (const doc of files.map(loadDoc)) {
