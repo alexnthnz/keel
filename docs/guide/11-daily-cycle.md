@@ -115,7 +115,7 @@ keel names no tracker, no decision store and no person. It speaks in roles, and 
 - **Operator.** Your name, and the name of the hand-back label, which is `needs-operator` unless you choose another.
 - **Tracker.** The tools agents use to reach it, the project where the tickets live, how its states map to Backlog, Ready, In Progress, In QA, Done and closed without work, and the relation that means "blocked by". Two optional lines name a field that classifies a ticket (the area) and the field that holds the current phase.
 - **Document home.** Where the `Spec:`, `Chart:` and `Discovered work:` documents live, and how to find, create and update them.
-- **Decision store.** The tools or files that hold confirmed terms and decisions, the places for each, and how to search and write.
+- **Decision store.** The tools or files that hold terms, decisions and research facts, the places for each, and how to search and write.
 
 The first evening session writes the file with you. The lead lists the tracker and decision-store tools it can reach, reads the tracker's real states and labels, proposes each line, and writes the file once you confirm. Commit it. The night and day runs never write it. When it is missing they stop and report, because they cannot guess a binding. The [cycle conventions](../../skills/lead/conventions.md#bindings) hold the procedure and the blank template.
 

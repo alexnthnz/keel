@@ -35,7 +35,7 @@ Read the code the work touches. Look for a change that makes the real one easy (
 - A finished slice is demoable or verifiable on its own and fits one PR.
 - Size the whole plan to one day shift. Start at 3 to 5 slices. That number is a guess to tune: the evening review shows whether it was right.
 - Prefactoring goes first.
-- Give each slice its blocking edges. Use `blockedBy` only for a real gate: the blocked ticket cannot be built or verified without the other.
+- Give each slice its blocking edges. Use the blocked-by relation only for a real gate: the blocked ticket cannot be built or verified without the other.
 - Quick work is one ticket and no spec.
 
 **Wide refactors** are the exception to vertical slicing: one mechanical change that fans across the whole codebase. Follow **principle-migrate-callers-then-delete-legacy-apis**: migrate the callers and delete the legacy API in one wave. Use expand and contract (add the new form, migrate callers in batches, delete the old form) only when callers cannot change in one deploy. The ticket then states that reason.

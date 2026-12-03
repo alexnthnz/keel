@@ -7,7 +7,7 @@ Shared reference for `to-spec`, `to-tickets`, `wayfinder`, `domain-modeling` and
 - **The tracker** holds the tickets.
 - **The operator** is the person the cycle works for. Only the operator makes the calls an agent must not, such as promoting Backlog work or answering a handed-back ticket.
 - **The hand-back label** marks a ticket that waits on the operator.
-- **The decision store** holds confirmed terms and decisions.
+- **The decision store** holds terms, decisions and research facts, each marked agreed or proposed.
 - **The document home** holds the cycle's documents.
 
 The bindings file says which tool or place plays each role in a project.
@@ -106,6 +106,8 @@ A project's specifics live in one committed file in the target repo, `.claude/ke
 
 **When the file is missing** and the operator is present, write it by the procedure below. In an unattended run, stop and report that it is missing. Never guess a binding.
 
+**When a line is missing or still holds its placeholder**, treat it the same way. Fill it with the operator by the procedure below, or in an unattended run stop and report which line is missing. `Area` and `Phase` are the exception, because a missing line there means none.
+
 ### Binding a project
 
 1. Discover which tracker and decision-store tools the session has, whether as tools or as commands. List them for the operator.
@@ -138,6 +140,6 @@ A project's specifics live in one committed file in the target repo, `.claude/ke
 
 ## Decision store
 - Reached through: <tools, CLI, or files in the repo>
-- Scopes: terms at <where>, decisions at <where>
+- Scopes: terms and research facts at <where>, decisions at <where>
 - Search and write: <how>
 ```
