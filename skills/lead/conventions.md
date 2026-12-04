@@ -100,7 +100,7 @@ Each night run has one name, `night-<YYYY-MM-DD>-<HHMM>`, taken from the local d
 
 The last run is the one whose log has the latest `ts` in its first row after the header. Do not pick it by file name or by file time. Older logs carry other names, and a log is appended to for as long as its Day build runs.
 
-A project has one run at a time. The Evening session starts a new run only when the last one has stopped, as step 3 of `playbooks/evening-session.md` defines it. A fresh session that takes over a dead run's Day build writes a `day build taken over` row into that run's log before anything else, so the Evening session knows that the run still works.
+A project has one run at a time. The Evening session starts a new run only when the last one has stopped, as step 3 of `playbooks/evening-session.md` defines it. A fresh session that takes over a dead run's Day build writes a `day build taken over` row into that run's log before it creates or claims anything, so the Evening session knows that the run still works.
 
 The operator sets one build deadline for each run, at the Evening session. It is when the operator will next review. After it, the Day build dispatches no builder and moves no ticket, and each builder finishes only the commit it is on. Write it as the local date and time with the UTC offset in force at that moment, followed by the same moment in epoch seconds, such as `2026-03-14 18:00 +0100 (epoch 1773507600)`. People read the first part. Every comparison uses the epoch, against `date +%s`. Night plan writes the deadline into the decision log as a row whose decision cell is `build deadline: <deadline>`. Each change is a new row, so the last such row is the deadline. The build window is the time the build has before the deadline.
 
