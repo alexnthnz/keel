@@ -2,6 +2,8 @@
 
 This is the payoff for everything before it. An agent you can trust to verify its own work is an agent you can leave alone with a hard task. What makes that safe isn't hope. It's a checkable finish condition, an isolated worktree, and a decision log you audit in the morning.
 
+This page covers a run that builds while you are away. To have agents plan overnight and build tickets by day, use the [daily cycle](./11-daily-cycle.md).
+
 ## Earn the trust before the loop
 
 A loop you don't trust just produces unchecked work faster, and the mess compounds with every iteration. Before you leave one running, check that it has earned it:
@@ -35,7 +37,7 @@ Walk through what each line buys you:
 
 Because you'll review this work after stepping away, `/lead` routes it through [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs the run's phases before any code and wires in the decision log.
 
-To stop a run on purpose, tell the agent to pause, or that you're about to go offline or restart Claude Code. The [Pause safely playbook](../../skills/lead/playbooks/pause-safely.md) finishes or backs out of the current step, commits a work-in-progress checkpoint, and writes a resume note. A fresh chat picks the work up from that note through the Session pickup playbook. Saying "keep going" never triggers a pause.
+To stop a run on purpose, tell the agent to pause in so many words, for example before you go offline or restart Claude Code. The [Pause safely playbook](../../skills/lead/playbooks/pause-safely.md) runs only on that explicit request. It finishes or backs out of the current step, commits a work-in-progress checkpoint, and writes a resume note. A fresh chat picks the work up from that note through the Session pickup playbook. Saying "keep going" never triggers a pause.
 
 ## What the loop does all night
 

@@ -8,7 +8,7 @@ Prompts worth copying, then the mistakes everyone makes once. Swap in your own p
 use /how first to understand how this initialization works. then use /why to figure out why it broke recently.
 ```
 
-Mechanics first, history second. Each skill's report tells you which sources it searched, so you know what the answer is grounded in.
+Mechanics first, history second. `/why` cites what the authors wrote and marks its own inferences, so you know what the answer is grounded in.
 
 ## Restate a noisy report before touching code
 
@@ -40,7 +40,7 @@ You pick from things that run, not from descriptions. The agent answers its own 
 /lead turn this design into a plan. small verifiable PRs, each with its own proof.
 ```
 
-Ask only after the design settles. The plan is the deliverable, and it names the playbook that will execute it.
+Ask only after the design settles. The plan is the deliverable, and execution starts only on your go.
 
 ## Get a second opinion on a design
 
