@@ -77,6 +77,7 @@ A ticket has two layers.
 - The base branch.
 - The merge policy. Stop at verified and never merge.
 - The fix cap. Do the one assigned fix and report. The kickoff says how many of the two fix rounds remain. The lead counts the rounds and adds the hand-back label when the second one fails, and the builder does neither. Every fix round gets a ticket comment `fix round n of 2: <reason>`, written by the lead. The count is read from those comments, so it survives a restart.
+- The build deadline. Once it has passed, the builder finishes the commit it is on, pushes it and reports what is left.
 - The discovered-work rule. Report anything found outside the ticket to the lead, which appends it to the discovered-work document. Never open a PR for it.
 - A note that tracker writes on this project (claim, state moves, comments) count as part of the run, so `worker.md`'s stop before "a message to someone outside the run" does not apply to them.
 
@@ -88,8 +89,24 @@ Later steps parse these ticket comments, so write them exactly. The lead writes 
 |---|---|---|
 | `fix round n of 2: <reason>` | A fix round starts, whether a critic found a problem or the operator failed a PR at QA. Include the PR link and its branch name. | The count of these comments is the number of rounds used. |
 | `fix rounds reset by the operator: <answer>` | The operator answers a handed-back ticket at the evening session. | The count starts again. Only rounds written after the latest reset count. |
-| `released at evening session: <reason>` | The evening session frees a ticket that the day build left In Progress. Include its PR link or branch name. | The ticket is Ready and unassigned again, and the next day build reuses its branch. It is not a fix round. |
+| `released at evening session: <reason>` | The evening session frees a ticket that the day build left In Progress, or marks one that the day build never started and that links no `Spec:` document. Include its PR link or branch name when there is one. | The ticket is Ready and unassigned, the next night run carries it over, and the next day build reuses its branch. It is not a fix round. |
 | `needs the operator: <reason>` | The lead hands a ticket back and the hand-back label is missing from the tracker. | The ticket counts as carrying the hand-back label, until a later reset comment. |
+
+## Hours and night runs
+
+The cycle has no fixed hours. Evening session, Night plan, morning brief and Day build name roles in the cycle, and "the day" means one Day build. The operator chooses the hours each time, by opening the Evening session, by saying "Go", and by setting the build deadline.
+
+Each night run has one name, `night-<YYYY-MM-DD>-<HHMM>`, taken from the local date and the 24-hour local time at which the Evening session starts it. The background session carries that name, and so does the run's decision log, `night-<YYYY-MM-DD>-<HHMM>.tsv`. Two runs on one date never share a session or a log. The Day build that follows the operator's "Go" uses the same session and the same log.
+
+The last run is the one whose log has the latest `ts` in its first row after the header. Do not pick it by file name or by file time. Older logs carry other names, and a log is appended to for as long as its Day build runs.
+
+A project has one run at a time. The Evening session starts a new run only when the last one has stopped, as step 3 of `playbooks/evening-session.md` defines it. A fresh session that takes over a dead run's Day build writes a `day build taken over` row into that run's log before it creates or claims anything, so the Evening session knows that the run still works.
+
+The operator sets one build deadline for each run, at the Evening session. It is when the operator will next review. After it, the Day build dispatches no builder and moves no ticket, and each builder finishes only the commit it is on. Write it as the local date and time with the UTC offset in force at that moment, followed by the same moment in epoch seconds, such as `2026-03-14 18:00 +0100 (epoch 1773507600)`. People read the first part. Every comparison uses the epoch, against `date +%s`. Night plan writes the deadline into the decision log as a row whose decision cell is `build deadline: <deadline>`. Each change is a new row, so the last such row is the deadline. The build window is the time the build has before the deadline.
+
+Only the operator sets or changes the deadline, in the Evening session or in a reply to the brief, and no agent ever chooses one. Each time the operator gives one, work out its epoch seconds, print that epoch back as a local time with `date`, and show the operator the printed line. A time given without a date means its next occurrence, and the printed line shows which date that is. The operator's confirmation accepts the deadline, and so does a "Go" on a brief that shows that line. Do not accept a deadline that is not in the future.
+
+Later steps find these rows by their decision cell: the session name in the first row after the header, `build deadline: <deadline>`, `day build taken over` and `day build stopped`.
 
 ## Reading from the tracker
 

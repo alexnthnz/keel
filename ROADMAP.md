@@ -20,10 +20,14 @@ own know-how (skills in `.claude/skills/`); the method, the agents and the guard
   from the evening session.
 - When carried-over tickets fill the day, the night run drafts nothing new. The brief names the promoted items and
   named tickets it left out, and the operator has to name them again.
-- If a takeover day build is still finishing a commit when the evening session opens, the evening session can release
-  one of its tickets.
-- An evening session started while a day build still runs can count that day's blocked slices toward the next day's
-  size.
+- A fresh session that takes over a dead run treats every In Progress ticket in that run's log as the dead session's
+  claim. It can take a ticket that someone claimed by hand after the brief was written.
+- The cycle assumes one evening session for a project at a time. Two that start a night run in the same minute can
+  give both runs one name.
+- The build deadline stops new work, not work in hand. A builder finishes the commit it is on. The lead learns that
+  the deadline has passed only when a builder reports, so a builder that hangs keeps the run alive until the operator
+  has its session stopped. Tickets that a "Go" just before the deadline creates can be created just after it.
+- Planning starts when the evening session ends. The cycle has no way to start it at a later time.
 - The private-name check reads commit messages and pull request titles and descriptions. It does not read comments,
   issues or release notes, and it compares whole words.
 
@@ -38,3 +42,5 @@ own know-how (skills in `.claude/skills/`); the method, the agents and the guard
 - keel names no tracker, decision store or person. Each project binds its own in `.claude/keel-bindings.md`.
 - A Backlog ticket moves to Ready only through the operator's "Go" on a morning brief. Naming it at the evening
   session puts it in that brief.
+- The daily cycle has no fixed hours. The operator sets a build deadline at each evening session, and each night run
+  is named after the date and time it starts.
