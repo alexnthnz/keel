@@ -43,7 +43,7 @@ Classification is optional. Use it only when the bindings name it.
 
 ## The hand-back label
 
-The hand-back label marks a ticket handed back after two fix rounds, or one that holds a question only the operator can answer. Its name is the bindings' `Hand-back label` line. The lead adds it to a ticket, and a builder never does. The lead creates it once, on the operator's go. If it is missing, leave the ticket In Progress and add a comment saying it needs the operator. No subagent ever asks a person.
+The hand-back label marks a ticket handed back after two fix rounds, or one that holds a question only the operator can answer. Its name is the bindings' `Hand-back label` line. The lead adds it to a ticket, and a builder never does. The lead creates it once, on the operator's go. If it is missing from the tracker, leave the ticket In Progress and write the comment `needs the operator: <reason>` instead, with what failed or the question as the reason. That comment stands in for the label until a later `fix rounds reset by the operator` comment. Every step that reads the label treats such a ticket as carrying it. No subagent ever asks a person.
 
 ## Documents
 
@@ -89,6 +89,7 @@ Later steps parse these ticket comments, so write them exactly. The lead writes 
 | `fix round n of 2: <reason>` | A fix round starts, whether a critic found a problem or the operator failed a PR at QA. Include the PR link and its branch name. | The count of these comments is the number of rounds used. |
 | `fix rounds reset by the operator: <answer>` | The operator answers a handed-back ticket at the evening session. | The count starts again. Only rounds written after the latest reset count. |
 | `released at evening session: <reason>` | The evening session frees a ticket that the day build left In Progress. Include its PR link or branch name. | The ticket is Ready and unassigned again, and the next day build reuses its branch. It is not a fix round. |
+| `needs the operator: <reason>` | The lead hands a ticket back and the hand-back label is missing from the tracker. | The ticket counts as carrying the hand-back label, until a later reset comment. |
 
 ## Reading from the tracker
 
