@@ -37,13 +37,14 @@ Three [playbooks](../../skills/lead/playbooks/) run the cycle, one each for the 
 
 ### Overrides the day build applies
 
-Autopilot-stack and the playbooks under it were written for a different setting, so the day build changes some of their rules. Each builder's kickoff states five overrides in so many words. `worker.md` says that "the bar in your kickoff is the whole bar", and that is what makes an override work without editing the original file.
+Autopilot-stack and the playbooks under it were written for a different setting, so the day build changes some of their rules. Each builder's kickoff states six overrides in so many words. `worker.md` says that "the bar in your kickoff is the whole bar", and that is what makes an override work without editing the original file.
 
 - **Stop at verified.** A builder opens its PR ready, babysits it to green and stops. It never merges.
 - **Discovered work goes to the lead.** A builder never opens a PR for something it finds outside its ticket, and never fixes it. It reports the finding, and the lead alone appends it to the discovered-work document. You decide in the evening whether it becomes a ticket.
 - **Two fix rounds, then a hand-back.** A ticket gets at most two fix rounds. A builder does its one assigned fix and reports. The lead counts the rounds. When the second one fails re-review, the lead adds the hand-back label, leaves the ticket In Progress and takes it off the queue.
 - **Tracker writes are part of the run.** Claiming a ticket, moving its state and commenting are not messages to someone outside the run.
 - **The ticket is the whole job.** A builder works to the ticket's pass predicates and its out-of-scope list, and to nothing else.
+- **Stop at the deadline.** A builder checks the time before each commit and each wait. Once the build deadline has passed, it finishes the commit it is on, pushes it and reports what is left.
 
 The lead also changes two rules on its own side. The queue comes from the tracker, not from GitHub, and one critic pass covers every PR instead of one verifier swarm per PR.
 

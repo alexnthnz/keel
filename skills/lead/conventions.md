@@ -77,6 +77,7 @@ A ticket has two layers.
 - The base branch.
 - The merge policy. Stop at verified and never merge.
 - The fix cap. Do the one assigned fix and report. The kickoff says how many of the two fix rounds remain. The lead counts the rounds and adds the hand-back label when the second one fails, and the builder does neither. Every fix round gets a ticket comment `fix round n of 2: <reason>`, written by the lead. The count is read from those comments, so it survives a restart.
+- The build deadline. Once it has passed, the builder finishes the commit it is on, pushes it and reports what is left.
 - The discovered-work rule. Report anything found outside the ticket to the lead, which appends it to the discovered-work document. Never open a PR for it.
 - A note that tracker writes on this project (claim, state moves, comments) count as part of the run, so `worker.md`'s stop before "a message to someone outside the run" does not apply to them.
 
@@ -98,6 +99,8 @@ Each night run has one name, `night-<YYYY-MM-DD>-<HHMM>`, taken from the local d
 The last run is the one whose log has the latest `ts` in its first row after the header. Do not pick it by file name or by file time. Older logs carry other names, and a log is appended to for as long as its Day build runs.
 
 A project has one run at a time. The Evening session starts a new run only when the last one has stopped, as step 3 of `playbooks/evening-session.md` defines it. A fresh session that takes over a dead run's Day build writes a `day build taken over` row into that run's log before anything else, so the Evening session knows that the run still works.
+
+The operator sets one build deadline for each run, at the Evening session. It is the time by which the Day build must have stopped, which is when the operator will next review. Write it as the local date and time with the UTC offset in force at that moment, followed by the same moment in epoch seconds, such as `2026-03-14 18:00 +0100 (epoch 1773507600)`. People read the first part. Every comparison uses the epoch, against `date +%s`. Night plan writes the deadline into the decision log as a row whose decision cell is `build deadline: <deadline>`. Only the operator sets or changes it, and no agent ever chooses one. Each change is a new row, so the last such row is the deadline. The build window is the time the build has before the deadline.
 
 ## Reading from the tracker
 

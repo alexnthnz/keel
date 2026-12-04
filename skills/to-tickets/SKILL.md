@@ -1,12 +1,12 @@
 ---
 name: to-tickets
-description: "Break a spec or objective into one-PR tickets in the project's tracker as tracer-bullet slices with blocking links, with the whole plan sized to one day shift. Draft mode writes nothing; create mode runs only after the operator says Go."
+description: "Break a spec or objective into one-PR tickets in the project's tracker as tracer-bullet slices with blocking links, with the whole plan sized to the build window. Draft mode writes nothing; create mode runs only after the operator says Go."
 disable-model-invocation: true
 ---
 
 # To Tickets
 
-> Adapted from `to-tickets` and `triage/AGENT-BRIEF.md` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, commit `6f7f783`). Local edits: one tracker named by a bindings file, two modes, one ticket per PR with no sub-tickets, a plan sized to one day shift, a numbered preview before any write, and a ticket body built from the agent brief with no file paths. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+> Adapted from `to-tickets` and `triage/AGENT-BRIEF.md` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, commit `6f7f783`). Local edits: one tracker named by a bindings file, two modes, one ticket per PR with no sub-tickets, a plan sized to the build window, a numbered preview before any write, and a ticket body built from the agent brief with no file paths. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 Break an objective into **tickets**: tracer-bullet vertical slices, each with the tickets that block it. One slice is one ticket and one ticket is one PR. Cycle conventions are in [`../lead/conventions.md`](../lead/conventions.md). Read `.claude/keel-bindings.md` first, as that file says, and take every tool name, state, label and relation from it, including the calls its `Operations` line spells out.
 
@@ -33,7 +33,7 @@ Read the code the work touches. Look for a change that makes the real one easy (
 
 - Each slice cuts a narrow but complete path through every layer: vertical, not one layer.
 - A finished slice is demoable or verifiable on its own and fits one PR.
-- Size the whole plan to one day shift. Start at 3 to 5 slices. That number is a guess to tune: the evening review shows whether it was right.
+- Size the whole plan to the build window, which is the time the build has before its deadline, as `conventions.md` says. Start at 3 to 5 slices for a window of eight hours or more, and at fewer for a shorter one. When nobody names a window, size the plan as for eight hours. These numbers are a guess to tune: the review at the next Evening session shows whether they were right.
 - Prefactoring goes first.
 - Give each slice its blocking edges. Use the blocked-by relation only for a real gate: the blocked ticket cannot be built or verified without the other.
 - Quick work is one ticket and no spec.
