@@ -34,8 +34,11 @@ so a good change keeps that work recognizable and credited.
 keel is public, so keep private project and person names out of files, commit messages and pull request text. CI
 checks all three against a hashed list. To check a draft before posting, save the title and description to a file and
 run `node bin/check-public-text.mjs <file>`. If the check fails on text that is already posted, edit it and also delete
-the older revisions from its edit history, because GitHub keeps them. Maintainers can add further names to the
-`PRIVATE_NAMES` repository secret, separated by spaces.
+the older revisions from its edit history, because GitHub keeps them.
+
+The check compares whole words, so it misses a listed name inside a longer word, such as a plural or a camel-case
+identifier. Maintainers can add further names to the `PRIVATE_NAMES` repository secret, separated by spaces. Each one
+must be a single word of letters and digits.
 
 ## Material from other projects
 

@@ -8,9 +8,16 @@ const hashes = new Set([
   "bc0dec996a6ee53daa272fb8f3d31302d73dae4cc6498f51b278a3affa36faf8",
   "4135aa9dc1b842a653dea846903ddb95bfb8c5a10c504a7fa16e10bc31d1fdf0",
 ]);
-for (const name of (process.env.KEEL_PRIVATE_NAMES ?? "").split(/[\s,]+/)) {
-  if (name) hashes.add(sha256(name.toLowerCase()));
+const builtIn = hashes.size;
+const extra = (process.env.KEEL_PRIVATE_NAMES ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean);
+// Text is matched one word at a time, so an entry that is not one word would never match.
+const unusable = extra.findIndex((name) => !/^[a-z0-9]+$/.test(name));
+if (unusable >= 0) {
+  throw new Error(`KEEL_PRIVATE_NAMES entry ${unusable + 1} is not one word of letters and digits, so it can never match`);
 }
+for (const name of extra) hashes.add(sha256(name));
+
+export const listedNames = { builtIn, fromEnvironment: extra.length };
 
 const digests = new Map();
 function isPrivateWord(word) {

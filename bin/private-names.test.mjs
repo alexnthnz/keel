@@ -20,7 +20,7 @@ test("the listed word is caught in any case and next to punctuation", () => {
 });
 
 test("a longer word that only starts with it, and a neutral sentence, pass", () => {
-  assert.equal(hasPrivateName("zorblatish"), false);
+  for (const text of ["zorblatish", "zorblats", "zorblat2", "ZorblatApp"]) assert.equal(hasPrivateName(text), false, text);
   assert.equal(hasPrivateName("A neutral sentence about hooks."), false);
 });
 
@@ -59,7 +59,42 @@ test("a clean commit and a clean event file pass", () => {
   const event = eventFile(dir, { title: "feat: add a thing", body: "Plain text." });
   const r = run([], dir, { GITHUB_EVENT_PATH: event });
   assert.equal(r.status, 0, out(r));
-  assert.match(out(r), /0 problems/);
+  assert.match(out(r), /1 commit messages and 2 other texts checked .* and 1 from KEEL_PRIVATE_NAMES\n0 problems/);
+});
+
+test("an event without a pull request, and an empty name variable, pass and say what was checked", () => {
+  const { dir } = makeRepo("feat: add a thing");
+  for (const pullRequest of [undefined, null]) {
+    const r = run([], dir, { GITHUB_EVENT_PATH: eventFile(dir, pullRequest), KEEL_PRIVATE_NAMES: "" });
+    assert.equal(r.status, 0, out(r));
+    assert.match(out(r), /1 commit messages and 0 other texts checked .* and 0 from KEEL_PRIVATE_NAMES/);
+  }
+});
+
+test("the word in an older commit fails and names that commit alone", () => {
+  const { dir, id } = makeRepo(`feat: first\n\nsee ${WORD} here`);
+  git(dir, "commit", "-q", "--allow-empty", "-m", "feat: second", "-m", "clean body");
+  const r = run([], dir);
+  assert.equal(r.status, 1);
+  assert.deepEqual(out(r).match(/^FAIL .*$/gm), [`FAIL commit ${id} line 3 names a private project or person`]);
+  assert.match(out(r), /2 commit messages/);
+});
+
+test("an event file that is not JSON fails without echoing its text", () => {
+  const { dir } = makeRepo("feat: add a thing");
+  const file = join(dir, "event.json");
+  writeFileSync(file, `{"pull_request":{"title":${WORD} oops`);
+  const r = run([], dir, { GITHUB_EVENT_PATH: file });
+  assert.equal(r.status, 1);
+  assert.ok(!out(r).toLowerCase().includes(WORD));
+});
+
+test("a listed entry that is not one word fails loudly without echoing it", () => {
+  const { dir } = makeRepo("feat: add a thing");
+  const r = run([], dir, { KEEL_PRIVATE_NAMES: `${WORD} foo-bar` });
+  assert.notEqual(r.status, 0);
+  assert.match(out(r), /KEEL_PRIVATE_NAMES entry 2 /);
+  assert.ok(!out(r).includes("foo-bar"));
 });
 
 test("a commit message with the word fails, naming the commit and line but not the word", () => {
