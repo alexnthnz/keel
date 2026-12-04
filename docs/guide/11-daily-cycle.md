@@ -8,41 +8,44 @@ The cycle is optional. Bug fixes, quick changes and investigations still go stra
 
 | Shift | Time | Who | What happens |
 |---|---|---|---|
-| Evening | 7 PM to midnight | You and the lead | You QA the PRs that were verified today and land them. You pick the next objective and answer the product questions about it. |
+| Evening | From about 7 PM | You and the lead | You QA the PRs that were verified today and land them. You pick the next objective and answer the product questions about it. |
 | Night | Overnight | Agents alone | Agents research, design and prototype. They write the spec and draft a slice plan sized to one day. They create no tickets. |
 | Morning | When you wake | You | You read a one-screen brief and answer "Go". The lead then creates the tickets. |
 | Day | Until 7 PM | Agents | Agents build each ticket and verify the work. They leave verified PRs for the evening. |
 
-The shifts repeat. The evening session reads what the day produced and feeds the next night.
+The shifts repeat. The evening session reads what the day produced and feeds the next night. The evening session starts when you open it, and it stops once the night run has started or you end it. The day build stops at 7 PM, or earlier once its queue is empty and every PR it started is verified or handed back.
 
 ## Where you are in the loop
 
 You touch the cycle at three points, and nowhere else.
 
 1. **The evening session.** You decide what lands, what goes back for a fix, and what the next objective is. This is the only time agents ask you questions.
-2. **The morning "Go".** You read the brief and approve the ticket list. Nothing is created in the tracker before you say it.
-3. **Promotion.** Backlog tickets are never promoted automatically. You promote them in the evening session, or with your Go on a morning brief that lists `promote <id> from Backlog`.
+2. **The morning "Go".** You read the brief and approve the ticket list. Before you say it, the night run creates no ticket, adds no label and changes no state. It writes nothing to the tracker except the `Spec:` and `Chart:` documents. "Go" is the only reply that Night plan and Day build define. `to-tickets` revises a list it showed you when you answer anything else, but neither playbook says how the waiting night session handles such a reply.
+3. **Promotion.** Backlog tickets are never promoted automatically. Your Go on a morning brief that lists `promote <id> from Backlog` moves those tickets to Ready. The conventions also let you promote a ticket in the evening session, but that playbook has no step that lists Backlog tickets or moves one. Name the ticket there and ask the lead to move it.
 
-Everything between those points runs without you. Agents that need a human decision during the night or the day do not ask. The night run applies the recommended answer and lists it as an assumption in the brief. A day builder hands the ticket back with the hand-back label, and you see it at 7 PM.
+Everything between those points runs without you. Agents that need a human decision during the night or the day do not ask. The night run applies the recommended answer and lists it as an assumption in the brief. During the day, the lead puts the hand-back label on a ticket whose second fix round fails, and you see it at 7 PM. The conventions also give the label to a ticket that holds a question only you can answer, but Day build has no step that sets it for that case.
 
 ## The three playbooks
 
-Each shift has a [playbook](../../skills/lead/playbooks/). The lead reads the playbook and follows its steps.
+Three [playbooks](../../skills/lead/playbooks/) run the cycle, one each for the evening, the night and the day. The morning has none, because your "Go" starts Day build in the night session. The lead reads each playbook and follows its steps.
 
-**[Evening session](../../skills/lead/playbooks/evening-session.md).** The lead lists the day's verified PRs and each verifier's verdict as `ketchup` action items: land, fix, or hand back. It lands the passes with the [Shipping](../../skills/lead/playbooks/shipping.md) playbook. A PR that fails your QA sends its ticket back to Ready, unassigned, and counts as a fix round. The lead also shows the tickets that carry the hand-back label. Once the day build has stopped, the lead also releases any ticket it left In Progress with nobody working on it, such as one the 7 PM stop cut off or one whose session died. Only tickets listed in the last day build's decision log are released, so a ticket you claimed by hand stays as it is. The ticket goes back to Ready and unassigned, so the next day build reuses its branch. The lead reads the newest `night-*.tsv` under `keel-store` for the repo, and treats the day build as stopped when it holds a `day build stopped` row or the session is no longer listed. If the day build is still working, the lead leaves those tickets alone, checks again just before it starts the night run, and tells you which ones stay unreleased. With no decision log, it releases nothing. The lead then shows the project's `Discovered work` document, where you promote items into the next objective or drop them. You then name the next objective. The lead proposes a mode and you confirm it. It grills the decisions and starts the night run with `claude --bg`.
+**[Evening session](../../skills/lead/playbooks/evening-session.md).** The lead lists the day's verified PRs and each verifier's verdict as `ketchup` action items: land, fix, or hand back. It lands the passes you approve with the [Shipping](../../skills/lead/playbooks/shipping.md) playbook. A PR that fails your QA counts as a fix round. Its ticket goes back to Ready, unassigned, unless two rounds are already recorded. In that case the ticket gets the hand-back label instead. The lead also shows the tickets that carry the hand-back label, and you reshape each one, answer its question or drop it. An answer sends the ticket back to Ready with a fresh two fix rounds, and a dropped ticket is closed without work. Once the day build has stopped, the lead also releases any ticket it left In Progress with nobody working on it, such as one the 7 PM stop cut off or one whose session died. Only tickets listed in the last day build's decision log are released, so a ticket you claimed by hand stays as it is. The ticket goes back to Ready and unassigned, so the next day build reuses its branch. The lead reads the newest `night-*.tsv` under `keel-store` for the repo, and treats the day build as stopped when it holds a `day build stopped` row or the session is no longer listed. If the day build is still working, the lead leaves those tickets alone, checks again just before it starts the night run, and tells you which ones stay unreleased. With no decision log, it releases nothing. The lead then shows the project's `Discovered work` document, where you promote items into the next objective or drop them. You then name the next objective. The lead proposes a mode and you confirm it. It grills the decisions and starts the night run with `claude --bg`.
 
 **[Night plan](../../skills/lead/playbooks/night-plan.md).** A background lead session runs with nobody present and keeps its decision log at `night-<YYYY-MM-DD>.tsv` under `keel-store`. It researches with `Explore` subagents and writes facts to the decision store. It designs the change and prototypes the technical choices. For an Initiative it charts the open decisions. It writes the spec, drafts the slice plan, and ends with the morning brief. It creates no tickets.
 
-**[Day build](../../skills/lead/playbooks/day-build.md).** After your "Go", the lead creates the tickets. It then runs the [Autopilot-stack](../../skills/lead/playbooks/autopilot-stack.md) playbook over the brief's tickets that are Ready and not blocked. Those include the carried-over tickets, which [Night plan](../../skills/lead/playbooks/night-plan.md) step 6 defines. Carried-over tickets count toward the day's size, which is five slices at most while that guess is being tuned, so a full day gets no new slices. When the day stops, the lead writes a `day build stopped` row into the night run's decision log. The lead leaves any other Ready ticket alone and names it in the reply. Each ticket gets its own `keel:ponytail` builder in its own worktree, and the lead claims it first. One batched `keel:critic` pass reviews all of the day's PRs together. A verified PR moves its ticket to In QA. Nothing merges.
+**[Day build](../../skills/lead/playbooks/day-build.md).** After your "Go", the lead creates the tickets. It then runs the [Autopilot-stack](../../skills/lead/playbooks/autopilot-stack.md) playbook over the brief's tickets that are Ready and not blocked. Those include the carried-over tickets, which [Night plan](../../skills/lead/playbooks/night-plan.md) step 6 defines. Carried-over tickets count toward the day's size, which is five slices at most while that guess is being tuned, so a full day gets no new slices. When the day stops, the lead writes a `day build stopped` row into the night run's decision log. The lead leaves any other Ready ticket alone and names it in the reply. Each ticket gets its own `keel:ponytail` builder in its own worktree, and the lead claims it first. A claim sets the ticket to In Progress with an assignee. The lead skips any ticket that is already In Progress or assigned, so two lanes never take the same ticket. One batched `keel:critic` pass reviews all of the day's PRs together. A verified PR moves its ticket to In QA. Nothing merges.
 
 ### Overrides the day build applies
 
-Autopilot-stack and the playbooks under it were written for a different setting, so the day build changes four of their rules in each builder's kickoff. `worker.md` says that "the bar in your kickoff is the whole bar", and that is what makes an override work without editing the original file.
+Autopilot-stack and the playbooks under it were written for a different setting, so the day build changes some of their rules. Each builder's kickoff states five overrides in so many words. `worker.md` says that "the bar in your kickoff is the whole bar", and that is what makes an override work without editing the original file.
 
-- **Discovered work goes to the lead.** A builder never opens a PR for something it finds outside its ticket. It reports the finding, and the lead alone appends it to the discovered-work document. You decide in the evening whether it becomes a ticket.
-- **Two fix rounds, then a hand-back.** A ticket gets at most two fix rounds. After that it carries the hand-back label, because a third round on the same ticket rarely converges.
+- **Stop at verified.** A builder opens its PR ready, babysits it to green and stops. It never merges.
+- **Discovered work goes to the lead.** A builder never opens a PR for something it finds outside its ticket, and never fixes it. It reports the finding, and the lead alone appends it to the discovered-work document. You decide in the evening whether it becomes a ticket.
+- **Two fix rounds, then a hand-back.** A ticket gets at most two fix rounds. A builder does its one assigned fix and reports. The lead counts the rounds. When the second one fails re-review, the lead adds the hand-back label, leaves the ticket In Progress and takes it off the queue.
 - **Tracker writes are part of the run.** Claiming a ticket, moving its state and commenting are not messages to someone outside the run.
-- **The queue is the tracker.** The queue comes from the tracker, not from GitHub, and one critic pass covers every PR instead of one review per PR.
+- **The ticket is the whole job.** A builder works to the ticket's pass predicates and its out-of-scope list, and to nothing else.
+
+The lead also changes two rules on its own side. The queue comes from the tracker, not from GitHub, and one critic pass covers every PR instead of one verifier swarm per PR.
 
 ## Choosing a mode
 
@@ -50,7 +53,7 @@ When you name an objective in the evening session, the lead proposes one of thre
 
 | Mode | Test | What the night produces |
 |---|---|---|
-| Quick | One small change, one ticket. | A single ticket, with no spec. |
+| Quick | One small change, one ticket. | One ticket in the brief, with no spec. |
 | Feature | One session can hold it, and it needs several tickets. | A one-page spec and a day-sized slice plan. |
 | Initiative | It takes more than one session, or the route is unclear. | A chart of open decisions, resolved research items, and a spec once the chart clears. |
 
@@ -62,13 +65,13 @@ keel adapts five planning skills from [Matt Pocock's skills](https://github.com/
 - **[`/keel:domain-modeling`](../../skills/domain-modeling/SKILL.md)** records confirmed terms and decisions in the project's decision store, so the night run starts from what you settled.
 - **[`/keel:wayfinder`](../../skills/wayfinder/SKILL.md)** charts an Initiative's open decisions in one document. Research items resolve overnight. Questions for you wait for the evening.
 - **[`/keel:to-spec`](../../skills/to-spec/SKILL.md)** writes the one-page spec: the outcome, what is out of scope, the pass predicates that fail on today's trunk, and where to verify.
-- **[`/keel:to-tickets`](../../skills/to-tickets/SKILL.md)** splits the spec into one-day slices. Each slice is one ticket and one PR, and no ticket has a parent. It drafts at night and creates tickets only after your "Go".
+- **[`/keel:to-tickets`](../../skills/to-tickets/SKILL.md)** splits the spec into slices and sizes the whole plan to one day, starting at three to five slices. Each slice is one ticket and one PR, and no ticket has a parent. It drafts at night and creates tickets only after your "Go".
 
 ## Starting each part of the cycle
 
 Start every session from the target repo, the repo that the tickets change.
 
-- **The evening session.** At 7 PM, open Claude Code and type `/keel:lead evening session for <project>`, with the tracker project's name. The lead runs the Evening session playbook. To plan something overnight, start an evening session this way, whatever the time. Asking the lead to plan something overnight, for example "plan the export feature overnight", also starts an evening session.
+- **The evening session.** Around 7 PM, open Claude Code and type `/keel:lead evening session for <project>`, with the tracker project's name. The lead runs the Evening session playbook. To plan something overnight, start an evening session this way, whatever the time. Asking the lead to plan something overnight, for example "plan the export feature overnight", also starts an evening session.
 - **The night run.** You do not start it yourself. The evening session starts it as its last step, in a background session named `night-<YYYY-MM-DD>`, and gives you the two morning commands.
 - **The morning.** Read the brief with `claude logs night-<YYYY-MM-DD>`. Open the session with `claude attach night-<YYYY-MM-DD>` and type "Go". That session then runs Day build.
 - **A day build after the night session is gone.** Open a new lead session and give it the decision log path from the brief, for example `/keel:lead day build for <project> from the decision log at <path>. Go.` It reads the saved list from that log.
@@ -95,16 +98,16 @@ Initiative-sized work that you run by hand goes to [`/keel:figure-it-out`](../..
 Each planning skill also runs on its own:
 
 - `/keel:grilling the retry policy for the webhook sender` interviews you in rounds until every decision is settled. It needs only you. It writes nothing but throwaway prototypes in a scratch directory, which settle technical forks. Run domain-modeling next to it to record the answers.
-- `/keel:domain-modeling settle what "refund" means in <project>` needs the decision store that the bindings file names. It writes terms and decisions to the scopes the file gives, and it creates no files.
-- `/keel:wayfinder chart the move to multi-region for <project>` needs a tracker project or Initiative and the decision store. It grills you for the destination and the first open decisions, then writes one `Chart: <initiative>` document. It creates no tickets and no code.
+- `/keel:domain-modeling settle what "refund" means in <project>` needs the decision store that the bindings file names. It writes terms and decisions to the scopes the file gives. It creates files only when the bindings name files in the repo as the decision store.
+- `/keel:wayfinder chart the move to multi-region for <project>` needs a project or Initiative, the document home and the decision store. It grills you for the destination and the first open decisions, then writes one `Chart: <initiative>` document. It creates no tickets and no code.
 - `/keel:to-spec for <objective> in <project>` needs decisions that are already settled, because it asks you nothing. It writes or updates the `Spec: <objective>` document in the project's document home, or on the Initiative when there is no project.
-- `/keel:to-tickets create the tickets for Spec: <objective> in <project>` needs the `Spec:` document, except for a Quick change. It shows a numbered list of slices and, only after you reply "Go", creates the new ones as Ready tickets with their blocking links. An existing ticket it edits keeps its state. Without "create", it drafts the list and writes nothing.
+- `/keel:to-tickets create the tickets for Spec: <objective> in <project>` needs the `Spec:` document, except for a Quick change. It shows a numbered list of slices and, only after you reply "Go", creates the new ones as Ready tickets with their blocking links. On any other reply it revises the list. An existing ticket it edits keeps its state, unless the list marked it `promote <id> from Backlog`. Without "create", it drafts the list and writes nothing.
 
 ## Why it is shaped this way
 
 The cycle puts the human's attention where it is scarce. Judgment calls, such as what to build and whether the result is right, cost you the most and happen in one session. Reading code, trying options and writing tickets cost agents little and happen while you are away.
 
-The morning brief is the other design choice. It fits one screen, so a "Go" is a light decision. It holds the outcome, a link to the spec, the numbered slices, the carried-over tickets, at most three assumptions and anything blocked. If the brief runs longer, the night run decided too much without you.
+The morning brief is the other design choice. It fits one screen, about 25 lines, so a "Go" is a light decision. It holds the outcome, a link to the spec, the numbered slices and their counts, the carried-over tickets, at most three assumptions and anything blocked. If the brief runs longer, the night run decided too much without you.
 
 The two-fix-round cap, the no-PR rule for discovered work and the single "Go" gate are guesses about what keeps a day's work reviewable. The evening review is how you measure them. If a day regularly leaves more than you can QA, shrink the slice plan.
 
@@ -113,11 +116,11 @@ The two-fix-round cap, the no-PR rule for discovered work and the single "Go" ga
 keel names no tracker, no decision store and no person. It speaks in roles, and each project says who plays them in one committed file, `.claude/keel-bindings.md`. The file has four parts.
 
 - **Operator.** Your name, and the name of the hand-back label, which is `needs-operator` unless you choose another.
-- **Tracker.** The tools agents use to reach it, the project where the tickets live, how its states map to Backlog, Ready, In Progress, In QA, Done and closed without work, and the relation that means "blocked by". Two optional lines name a field that classifies a ticket (the area) and the field that holds the current phase.
+- **Tracker.** The tools agents use to reach it, the project where the tickets live, how its states map to Backlog, Ready, In Progress, In QA, Done and closed without work, and the relation that means "blocked by". Two optional lines name a field that classifies a ticket (the area) and the field that holds the current phase. A last line spells out any operation whose tool call is not obvious.
 - **Document home.** Where the `Spec:`, `Chart:` and `Discovered work:` documents live, and how to find, create and update them.
 - **Decision store.** The tools or files that hold terms, decisions and research facts, the places for each, and how to search and write.
 
-The first evening session writes the file with you. The lead lists the tracker and decision-store tools it can reach, reads the tracker's real states and labels, proposes each line, and writes the file once you confirm. Commit it. The night and day runs never write it. When it is missing they stop and report, because they cannot guess a binding. The [cycle conventions](../../skills/lead/conventions.md#bindings) hold the procedure and the blank template.
+The first evening session writes the file with you. The lead lists the tracker and decision-store tools it can reach, reads the tracker's real states and labels, proposes each line, and writes the file once you confirm. Commit it. The night and day runs never write it. When it is missing they stop and report, because they cannot guess a binding. A line that is missing or still holds its placeholder gets the same treatment. The lead fills it with you when you are present, and an unattended run stops and names the line. The area and phase lines are the exception, because a missing line there means none. The [cycle conventions](../../skills/lead/conventions.md#bindings) hold the procedure and the blank template.
 
 The cycle also needs a repo you can start `claude --bg` sessions from.
 
