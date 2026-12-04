@@ -62,15 +62,16 @@ Every tracker names its states differently, so the cycle works in six state role
 
 No agent creates a state. If your tracker lacks one that the mapping needs, the run reports that and stops.
 
-The lead writes three comments on tickets. Later steps parse them, so leave them as they are.
+The lead writes four comments on tickets. Later steps parse them, so leave them as they are.
 
 | Comment | The lead writes it when | Effect |
 |---|---|---|
 | `fix round n of 2: <reason>` | A fix round starts, after a critic finding or after you fail a PR at QA. | The number of these comments is the number of rounds used. |
 | `fix rounds reset by the operator: <answer>` | You answer a handed-back ticket in the evening session. | The count starts again. Only rounds written after it count. |
 | `released at evening session: <reason>` | The evening session frees a ticket that the day build left In Progress. | The ticket is Ready and unassigned again. A release is not a fix round. |
+| `needs the operator: <reason>` | The lead hands a ticket back and the hand-back label is missing from your tracker. | The ticket counts as carrying the label, until your answer resets it. |
 
-The hand-back label marks a ticket that waits on you. The lead creates the label once, on your go. If the label is missing during a run, the ticket stays In Progress and gets a comment that says it needs you.
+The hand-back label marks a ticket that waits on you. The lead creates the label once, on your go. If the label is missing from the tracker, the ticket stays In Progress and gets the `needs the operator` comment. That comment stands in for the label, so the evening session shows you the ticket and does not release it.
 
 ## Choosing a mode
 
