@@ -20,6 +20,8 @@ own know-how (skills in `.claude/skills/`); the method, the agents and the guard
   from the evening session.
 - When carried-over tickets fill the day, the night run drafts nothing new. The brief names the promoted items and
   named tickets it left out, and the operator has to name them again.
+- When the hand-back label is missing from the tracker, a handed-back ticket carries only a comment. The evening
+  session then releases it as stranded and does not show it to the operator.
 - If a takeover day build is still finishing a commit when the evening session opens, the evening session can release
   one of its tickets.
 - An evening session started while a day build still runs can count that day's blocked slices toward the next day's

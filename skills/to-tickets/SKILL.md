@@ -58,7 +58,7 @@ Only after "Go". Create tickets in dependency order, so each blocker has its ide
 - Read the tracker's states and find Ready by the mapping in `conventions.md`. If it is missing, report that and stop.
 - Create each ticket in the project, in the Ready state, with the relation named by the bindings' `Blocked-by relation` line set to the blocker identifiers. Also set the area value when the bindings name an area field and, when the project has phases, the current phase, as `conventions.md` says. On an existing ticket, add the area value to its labels and never replace them.
 - Never set a parent link. Never apply the hand-back label.
-- Edit a matching existing ticket instead of creating a duplicate. Editing does not change an existing ticket's state. After "Go", move exactly the tickets the list marked `promote <id> from Backlog` to Ready, and no other Backlog ticket.
+- Edit a matching existing ticket instead of creating a duplicate. Bring its body to the form under [Ticket body](#ticket-body), with pass predicates that fail at the base commit. Editing does not change an existing ticket's state. After "Go", move exactly the tickets the list marked `promote <id> from Backlog` to Ready, and no other Backlog ticket.
 - Do not close or modify any other ticket.
 
 Report the identifiers and the blocking edges you set.
