@@ -43,7 +43,7 @@ Classification is optional. Use it only when the bindings name it.
 
 ## The hand-back label
 
-The hand-back label marks a ticket handed back after two fix rounds, or one that holds a question only the operator can answer. Its name is the bindings' `Hand-back label` line. The lead creates it once, on the operator's go. If it is missing, report that to the lead, leave the ticket In Progress, and add a comment saying it needs the operator. No subagent ever asks a person.
+The hand-back label marks a ticket handed back after two fix rounds, or one that holds a question only the operator can answer. Its name is the bindings' `Hand-back label` line. The lead adds it to a ticket, and a builder never does. The lead creates it once, on the operator's go. If it is missing, leave the ticket In Progress and add a comment saying it needs the operator. No subagent ever asks a person.
 
 ## Documents
 
@@ -76,7 +76,7 @@ A ticket has two layers.
 - File paths, found by reading the code at dispatch time.
 - The base branch.
 - The merge policy. Stop at verified and never merge.
-- The fix cap. After two fix rounds, add the hand-back label and stop. If the label is missing, leave the ticket In Progress and comment that it needs the operator. Every fix round gets a ticket comment `fix round n of 2: <reason>`, written by the lead. The count is read from those comments, so it survives a restart.
+- The fix cap. Do the one assigned fix and report. The kickoff says how many of the two fix rounds remain. The lead counts the rounds and adds the hand-back label when the second one fails, and the builder does neither. Every fix round gets a ticket comment `fix round n of 2: <reason>`, written by the lead. The count is read from those comments, so it survives a restart.
 - The discovered-work rule. Report anything found outside the ticket to the lead, which appends it to the discovered-work document. Never open a PR for it.
 - A note that tracker writes on this project (claim, state moves, comments) count as part of the run, so `worker.md`'s stop before "a message to someone outside the run" does not apply to them.
 

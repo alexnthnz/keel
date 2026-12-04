@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: "Break a spec or objective into day-sized, one-PR tickets in the project's tracker as tracer-bullet slices with blocking links. Draft mode writes nothing; create mode runs only after the operator says Go."
+description: "Break a spec or objective into one-PR tickets in the project's tracker as tracer-bullet slices with blocking links, with the whole plan sized to one day shift. Draft mode writes nothing; create mode runs only after the operator says Go."
 disable-model-invocation: true
 ---
 
