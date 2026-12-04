@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks commit messages, the pull request title and description, and any files given as arguments for private
-// project and person names, so they fail CI before they reach a public history. Never prints the matched text.
+// project and person names, and fails when it finds one. Never prints the matched text.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { privateLines } from "./private-names.mjs";
