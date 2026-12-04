@@ -88,7 +88,7 @@ Later steps parse these ticket comments, so write them exactly. The lead writes 
 |---|---|---|
 | `fix round n of 2: <reason>` | A fix round starts, whether a critic found a problem or the operator failed a PR at QA. Include the PR link and its branch name. | The count of these comments is the number of rounds used. |
 | `fix rounds reset by the operator: <answer>` | The operator answers a handed-back ticket at the evening session. | The count starts again. Only rounds written after the latest reset count. |
-| `released at evening session: <reason>` | The evening session frees a ticket that the day build left In Progress. Include its PR link or branch name. | The ticket is Ready and unassigned again, and the next day build reuses its branch. It is not a fix round. |
+| `released at evening session: <reason>` | The evening session frees a ticket that the day build left In Progress, or marks one that the day build never started and that links no `Spec:` document. Include its PR link or branch name when there is one. | The ticket is Ready and unassigned, the next night run carries it over, and the next day build reuses its branch. It is not a fix round. |
 | `needs the operator: <reason>` | The lead hands a ticket back and the hand-back label is missing from the tracker. | The ticket counts as carrying the hand-back label, until a later reset comment. |
 
 ## Hours and night runs
