@@ -43,7 +43,7 @@ Classification is optional. Use it only when the bindings name it.
 
 ## The hand-back label
 
-The hand-back label marks a ticket handed back after two fix rounds, or one that holds a question only the operator can answer. Its name is the bindings' `Hand-back label` line. The lead adds it to a ticket, and a builder never does. The lead creates it once, on the operator's go. If it is missing from the tracker, leave the ticket In Progress and write the comment `needs the operator: <reason>` instead, with what failed or the question as the reason. That comment stands in for the label until a later `fix rounds reset by the operator` comment. Every step that reads the label treats such a ticket as carrying it. No subagent ever asks a person.
+The hand-back label marks a ticket handed back after two fix rounds, or one that holds a question only the operator can answer. Its name is the bindings' `Hand-back label` line. The lead adds it to a ticket, and a builder never does. The lead creates it once, on the operator's go. If it is missing from the tracker, leave the ticket In Progress and write one comment, `needs the operator: <reason>`, in place of the label and of the step's own comment, with what failed or the question as the reason. That comment stands in for the label until a later `fix rounds reset by the operator` comment. Every step that reads the label treats such a ticket as carrying it. No subagent ever asks a person.
 
 ## Documents
 
