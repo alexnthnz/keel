@@ -31,7 +31,7 @@ At the start of a run, read the tracker's real states and map them by meaning to
 
 If a state that a mapping needs is missing, report that to the lead and stop. Never create states.
 
-Backlog is promoted only by the operator, and never automatically. A Backlog ticket moves to Ready with the operator's explicit approval, either at the evening session or through the operator's "Go" on a brief that lists `promote <id> from Backlog`.
+Backlog is promoted only by the operator, and never automatically. A Backlog ticket moves to Ready only through the operator's "Go" on a brief that lists `promote <id> from Backlog`. The night run lists a ticket that way when its plan matches the ticket, or when the operator named the ticket at the evening session.
 
 ## Classification
 
