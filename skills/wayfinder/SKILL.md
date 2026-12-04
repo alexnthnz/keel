@@ -54,7 +54,7 @@ An item stays marked "(proposed)" until the operator confirms it in grilling. Gr
 
 Every item has exactly one kind.
 
-- **Grilling** (human in the loop). Resolved by [`grilling`](../grilling/SKILL.md) with [`domain-modeling`](../domain-modeling/SKILL.md), in the 7 PM session. A night run never resolves one, and an agent never answers its own grilling questions.
+- **Grilling** (human in the loop). Resolved by [`grilling`](../grilling/SKILL.md) with [`domain-modeling`](../domain-modeling/SKILL.md), in the Evening session. A night run never resolves one, and an agent never answers its own grilling questions.
 - **Research** (AFK). A fact outside the working directory blocks a decision. The night run's research subagents resolve it. Each kickoff starts `Read <skills dir>/lead/worker.md before anything else.`, and each subagent writes its findings to the decision store. Research is the one kind a session may resolve many of.
 - **Prototype.** Resolved by [`playbooks/prototype.md`](../lead/playbooks/prototype.md): a cheap, rough, concrete artifact, linked from the chart. When the choice between variants is a preference, the human makes it. The agent never closes a prototype item by choosing for them.
 
@@ -63,7 +63,7 @@ Upstream's `task` kind is dropped. Manual work that blocks a decision goes in th
 ## Charting
 
 1. **Name the destination.** Run `grilling` and `domain-modeling` with the user to pin down where the chart ends. With nobody present, take it from the objective as given and list it as an assumption.
-2. **Map the frontier.** Grill again, breadth-first: fan out across the space and surface the open decisions and the first steps that are takeable now. If no fog appears, the work needs no chart. Say so and stop. With nobody present, do not grill. Map the frontier from the objective, the code and the decision store, and add each product question you cannot answer as a Grilling item for the 7 PM session.
+2. **Map the frontier.** Grill again, breadth-first: fan out across the space and surface the open decisions and the first steps that are takeable now. If no fog appears, the work needs no chart. Say so and stop. With nobody present, do not grill. Map the frontier from the objective, the code and the decision store, and add each product question you cannot answer as a Grilling item for the Evening session.
 3. **Look before you list.** Search the decision store in the decisions scope from the bindings' `Scopes` line. A decision the store already holds goes straight to Decided.
 4. **Write the chart** as one document. Give every item a kind. A chart with a kindless item is not finished.
 5. Stop. Charting resolves nothing.
@@ -74,7 +74,7 @@ Upstream's `task` kind is dropped. Manual work that blocks a decision goes in th
 2. Pick the first item whose `Waits on` is empty or decided, unless the user named one.
 3. **Resolve at most one non-research item per session.** In a night run, resolve every ready research item.
 4. Resolve it as its kind.
-5. **Record the decision in the decision store through [`domain-modeling`](../domain-modeling/SKILL.md)**, in the decisions scope. Then update the chart: move the item to Decided with its gist and decision-store pointer, move any fog the answer made sharp into Open decisions, and rule out of scope anything the answer put beyond the destination. Store a research or prototype result as proposed and note that no user has confirmed it yet. Mark its Decided entry "(proposed)". Grilling in the 7 PM session confirms it and removes the marker.
+5. **Record the decision in the decision store through [`domain-modeling`](../domain-modeling/SKILL.md)**, in the decisions scope. Then update the chart: move the item to Decided with its gist and decision-store pointer, move any fog the answer made sharp into Open decisions, and rule out of scope anything the answer put beyond the destination. Store a research or prototype result as proposed and note that no user has confirmed it yet. Mark its Decided entry "(proposed)". Grilling in the Evening session confirms it and removes the marker.
 6. Stop after one non-research item.
 
 ## Hand-off

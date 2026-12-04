@@ -94,6 +94,8 @@ Later steps parse these ticket comments, so write them exactly. The lead writes 
 
 ## Hours and night runs
 
+The cycle has no fixed hours. Evening session, Night plan, morning brief and Day build name roles in the cycle, and "the day" means one Day build. The operator chooses the hours each time, by opening the Evening session, by saying "Go", and by setting the build deadline.
+
 Each night run has one name, `night-<YYYY-MM-DD>-<HHMM>`, taken from the local date and the 24-hour local time at which the Evening session starts it. The background session carries that name, and so does the run's decision log, `night-<YYYY-MM-DD>-<HHMM>.tsv`. Two runs on one date never share a session or a log. The Day build that follows the operator's "Go" uses the same session and the same log.
 
 The last run is the one whose log has the latest `ts` in its first row after the header. Do not pick it by file name or by file time. Older logs carry other names, and a log is appended to for as long as its Day build runs.

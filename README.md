@@ -130,9 +130,9 @@ morning.
 | [pause safely](./skills/lead/playbooks/pause-safely.md) | suspend in-flight work cleanly so it can be resumed later. |
 | [multi-phase plan](./skills/lead/playbooks/multi-phase-plan.md) | work that spans phases or stacked PRs. |
 | [worktree cleanup](./skills/lead/playbooks/worktree-cleanup.md) | reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated. |
-| [evening session](./skills/lead/playbooks/evening-session.md) | the 7 pm session with you: qa the day's verified prs and land them, show tickets handed back to you and discovered work, pick the next objective, grill it, and start the night run. |
-| [night plan](./skills/lead/playbooks/night-plan.md) | an unattended overnight run: research, prototype, write the spec, draft a ticket plan sized to one day, and end with a one-screen brief. creates no tickets. |
-| [day build](./skills/lead/playbooks/day-build.md) | after your morning go: create the tickets, build each in its own worktree, review the day's prs in one pass, and leave verified prs for the evening. never merges. |
+| [evening session](./skills/lead/playbooks/evening-session.md) | the session with you, at any hour: qa the verified prs and land them, show tickets handed back to you and discovered work, pick the next objective, grill it, set the build deadline, and start the night run. |
+| [night plan](./skills/lead/playbooks/night-plan.md) | an unattended run, overnight or at any other hours: research, prototype, write the spec, draft a ticket plan sized to the build window, and end with a one-screen brief. creates no tickets. |
+| [day build](./skills/lead/playbooks/day-build.md) | after your go: create the tickets, build each in its own worktree until the build deadline, review the prs in one pass, and leave verified prs for the next evening session. never merges. |
 | [opening a pr](./skills/lead/playbooks/opening-a-pr.md) | open a ready pr from small ordered commits with a conventional commits title and a briefing-style body. invoked at the end of every other playbook. |
 
 </details>
@@ -306,7 +306,7 @@ keel changes how pstack runs, not what it teaches.
 
 ## the daily cycle
 
-pstack leaves out planning skills on purpose. keel adds five, adapted from Matt Pocock's, and runs them as a daily cycle. you grill the next objective at 7 pm, agents plan overnight and draft a one-screen brief, you say "go" in the morning, and agents build and verify tickets by day. nothing merges without you. keel names no tracker, decision store or person: each project binds its own in `.claude/keel-bindings.md`. [the daily cycle](./docs/guide/11-daily-cycle.md) explains it. claude code's plan mode still works alongside it, and the cycle is optional.
+pstack leaves out planning skills on purpose. keel adds five, adapted from Matt Pocock's, and runs them as a daily cycle. you grill the next objective in one session, agents plan and draft a one-screen brief, you say "go", and agents build and verify tickets until the deadline you set. the usual rhythm is an evening session, a night of planning and a day of building, and you choose the hours. nothing merges without you. keel names no tracker, decision store or person: each project binds its own in `.claude/keel-bindings.md`. [the daily cycle](./docs/guide/11-daily-cycle.md) explains it. claude code's plan mode still works alongside it, and the cycle is optional.
 
 ## make it yours
 

@@ -42,3 +42,5 @@ own know-how (skills in `.claude/skills/`); the method, the agents and the guard
 - keel names no tracker, decision store or person. Each project binds its own in `.claude/keel-bindings.md`.
 - A Backlog ticket moves to Ready only through the operator's "Go" on a morning brief. Naming it at the evening
   session puts it in that brief.
+- The daily cycle has no fixed hours. The operator sets a build deadline at each evening session, and each night run
+  is named after the date and time it starts.
