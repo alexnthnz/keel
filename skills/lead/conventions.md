@@ -97,6 +97,8 @@ Each night run has one name, `night-<YYYY-MM-DD>-<HHMM>`, taken from the local d
 
 The last run is the one whose log has the latest `ts` in its first row after the header. Do not pick it by file name or by file time. Older logs carry other names, and a log is appended to for as long as its Day build runs.
 
+A project has one run at a time. The Evening session starts a new run only when the last one has stopped, as step 3 of `playbooks/evening-session.md` defines it. A fresh session that takes over a dead run's Day build writes a `day build taken over` row into that run's log before anything else, so the Evening session knows that the run still works.
+
 ## Reading from the tracker
 
 List operations return one page at a time. Read every page, following the continuation the tool returns until it reports no more.
