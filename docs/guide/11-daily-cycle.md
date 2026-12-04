@@ -47,6 +47,31 @@ Autopilot-stack and the playbooks under it were written for a different setting,
 
 The lead also changes two rules on its own side. The queue comes from the tracker, not from GitHub, and one critic pass covers every PR instead of one verifier swarm per PR.
 
+## Ticket states and comments
+
+Every tracker names its states differently, so the cycle works in six state roles. The [bindings file](#what-the-cycle-needs) maps your tracker's states to them.
+
+| State | Meaning | What moves a ticket into it |
+|---|---|---|
+| Backlog | The ticket is not ready, and nobody builds it. | Nothing in the cycle. Only your approval moves a ticket out. |
+| Ready | The ticket is complete and unclaimed. | Your "Go", which creates the new tickets and moves the approved promotions. In the evening session, a failed QA with a fix round left, your answer to a handed-back ticket, or a release. |
+| In Progress | The ticket is claimed, and a builder is working on it. | The day build's claim, before it starts the builder. |
+| In QA | A verified PR waits for you. | The day build, once the ticket's pass predicates pass at the PR's current head and its CI is green. |
+| Done | The PR has landed. | The evening session, after it lands the PR. |
+| Closed without work | The ticket is canceled or a duplicate. | The evening session, when you drop a ticket. |
+
+No agent creates a state. If your tracker lacks one that the mapping needs, the run reports that and stops.
+
+The lead writes three comments on tickets. Later steps parse them, so leave them as they are.
+
+| Comment | The lead writes it when | Effect |
+|---|---|---|
+| `fix round n of 2: <reason>` | A fix round starts, after a critic finding or after you fail a PR at QA. | The number of these comments is the number of rounds used. |
+| `fix rounds reset by the operator: <answer>` | You answer a handed-back ticket in the evening session. | The count starts again. Only rounds written after it count. |
+| `released at evening session: <reason>` | The evening session frees a ticket that the day build left In Progress. | The ticket is Ready and unassigned again. A release is not a fix round. |
+
+The hand-back label marks a ticket that waits on you. The lead creates the label once, on your go. If the label is missing during a run, the ticket stays In Progress and gets a comment that says it needs you.
+
 ## Choosing a mode
 
 When you name an objective in the evening session, the lead proposes one of three modes and you confirm it. The test is how many agent sessions it takes to hold the whole objective.
