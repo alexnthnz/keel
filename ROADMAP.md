@@ -24,9 +24,9 @@ own know-how (skills in `.claude/skills/`); the method, the agents and the guard
   claim. It can take a ticket that someone claimed by hand after the brief was written.
 - The cycle assumes one evening session for a project at a time. Two that start a night run in the same minute can
   give both runs one name.
-- The build deadline stops new work, not work in hand. A builder finishes the commit it is on, and one that waits on CI
-  sees the deadline only when that wait returns. Tickets that a "Go" just before the deadline creates can be created
-  just after it.
+- The build deadline stops new work, not work in hand. A builder finishes the commit it is on. The lead learns that
+  the deadline has passed only when a builder reports, so a builder that hangs keeps the run alive until the operator
+  has its session stopped. Tickets that a "Go" just before the deadline creates can be created just after it.
 - Planning starts when the evening session ends. The cycle has no way to start it at a later time.
 - The private-name check reads commit messages and pull request titles and descriptions. It does not read comments,
   issues or release notes, and it compares whole words.

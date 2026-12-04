@@ -33,7 +33,7 @@ Read the code the work touches. Look for a change that makes the real one easy (
 
 - Each slice cuts a narrow but complete path through every layer: vertical, not one layer.
 - A finished slice is demoable or verifiable on its own and fits one PR.
-- Size the whole plan to the build window, which is the time the build has before its deadline, as `conventions.md` says. Start at 3 to 5 slices for a window of eight hours or more, and at fewer for a shorter one. When nobody names a window, size the plan as for eight hours. These numbers are a guess to tune: the review at the next Evening session shows whether they were right.
+- Size the whole plan to the build window, which is the time the build has before its deadline, as `conventions.md` says. Start at 3 to 5 slices for a window of eight hours or more, and in proportion for a shorter one, never less than one. When nobody names a window, size the plan as for eight hours. When the caller says how many slices the plan already holds, draft only what is left. These numbers are a guess to tune: the review at the next Evening session shows whether they were right.
 - Prefactoring goes first.
 - Give each slice its blocking edges. Use the blocked-by relation only for a real gate: the blocked ticket cannot be built or verified without the other.
 - Quick work is one ticket and no spec.
