@@ -21,11 +21,21 @@ so a good change keeps that work recognizable and credited.
    python3 -m py_compile hooks/git-guard.py
    python3 hooks/test_git_guard.py
    node bin/check-docs.mjs
+   node --test bin/private-names.test.mjs
+   node bin/check-public-text.mjs
    (cd skills/lead/scripts && bun install --frozen-lockfile && bun run test)
    ```
 
 4. Open a pull request with a [Conventional Commits](https://www.conventionalcommits.org) title, such as
    `fix(lead): …`. Pull requests are squash-merged.
+
+## Keep private names out
+
+keel is public, so keep private project and person names out of files, commit messages and pull request text. CI
+checks all three against a hashed list. To check a draft before posting, save the title and description to a file and
+run `node bin/check-public-text.mjs <file>`. If the check fails on text that is already posted, edit it and also delete
+the older revisions from its edit history, because GitHub keeps them. Maintainers can add further names to the
+`PRIVATE_NAMES` repository secret, separated by spaces.
 
 ## Material from other projects
 
