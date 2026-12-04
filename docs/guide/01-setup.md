@@ -13,6 +13,8 @@ keel needs these tools on your machine:
 
 Two more are optional. The OpenAI Codex CLI adds a cross-vendor reviewer to `/interrogate`, as [Pick your models](#pick-your-models) explains. `tmux` lets agents drive interactive terminal apps.
 
+This guide covers Claude Code. keel also runs in Codex, and the [README](../../README.md#codex) has the Codex install commands and sandbox notes.
+
 ## Install the plugin
 
 Add the repository as a plugin marketplace and install keel from it:
@@ -30,6 +32,10 @@ claude --plugin-dir ./keel
 ```
 
 `/plugin` inside Claude Code lists keel once it is loaded. Every keel skill runs as `/keel:<name>`.
+
+Claude Code leaves auto-update off for third-party marketplaces, so keel stays on the version you installed. To update by hand, run `claude plugin update keel@keel`, then restart Claude Code. To turn auto-update on, run `/plugin`, open the **Marketplaces** tab, select `keel`, and choose **Enable auto-update**.
+
+The plugin also installs two hooks. A git guard reads each Bash command an agent runs and blocks the ones that destroy work, such as a force-push, `git reset --hard` and `git clean -f`. It allows `--force-with-lease` onto a named branch that is not protected. The guard checks the command text and is not a sandbox, so turn on branch protection in your forge too. The second hook adds one line to every prompt, so a new task that needs rigor loads `/lead` without you typing it. Set `KEEL_REMINDER=off` to silence that line. The [README](../../README.md#install) lists everything the guard blocks.
 
 ## Pick your models
 
@@ -78,5 +84,7 @@ Pick something real but small, and describe it the way you'd describe it to a co
 Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt.
 
 From here you can type normal follow-ups. `/lead` is sticky. It stays on for the conversation until you opt out by saying so.
+
+Everyday work needs no more setup. The [daily cycle](./11-daily-cycle.md#what-the-cycle-needs) needs one more file in each project, `.claude/keel-bindings.md`, and the first evening session writes it with you.
 
 Next: [Route work through `/lead`](./02-lead.md).
