@@ -12,7 +12,7 @@ keel is an engineering loop for [Claude Code](https://code.claude.com) and Codex
 - **ponytail** ([Claude agent](./agents/ponytail.md)) owns one slice or pull request end to end: build, test, prove it on the real artifact, commit. In Codex, the lead gives that brief to a worker. A ponytail owner merges only under autopilot or when its brief says to land it.
 - **critic** ([Claude agent](./agents/critic.md)), generalized from pstack's comment-review persona, Comment Sicko, reviews a diff through one lens: comments by default, or correctness, security, simplicity, tests or user impact. Codex gives the same brief to an independent reviewer.
 
-keel has 59 skills: 54 of pstack's 58 (its 24 principles are among them) and 5 planning skills adapted from Matt Pocock's. It keeps all 22 of pstack's playbooks and adds 3 of its own for the [daily cycle](./docs/guide/11-daily-cycle.md). [Differences from pstack](#differences-from-pstack) lists what changed.
+keel has 61 skills: 56 of pstack's 60 (its 24 principles are among them) and 5 planning skills adapted from Matt Pocock's. It keeps all 22 of pstack's playbooks and adds 3 of its own for the [daily cycle](./docs/guide/11-daily-cycle.md). [Differences from pstack](#differences-from-pstack) lists what changed.
 
 ## install
 
@@ -76,9 +76,9 @@ Claude Code subagents take a model alias, not a vendor slug. keel's defaults:
 |---|---|---|
 | code delegates (feature, refactoring, bug fix, perf, hillclimb), judgment, prose | `claude-opus-5-5-xhigh-fast` | `inherit` (the lead's model) |
 | swarm workers, verification, trivial mechanical edits | `claude-opus-5-5-high-fast` | `opus` (at effort `high`) |
-| arena runners | `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, `gemini-4-neon-high` | `opus, fable, sonnet` (each at effort `high`) |
-| arena cross-judge pool | `claude-opus-5-5-high-fast`, `gemini-4-neon-high` | `opus, sonnet` |
-| interrogate reviewers | `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, `gemini-4-neon-high` | `opus, fable, sonnet, codex` (each at effort `high`) |
+| arena runners | `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh` | `opus, fable, sonnet` (each at effort `high`) |
+| arena cross-judge pool | `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh` | `opus, sonnet` |
+| interrogate reviewers | `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh` | `opus, fable, sonnet, codex` (each at effort `high`) |
 
 No role runs above `xhigh`. Outside a review panel, Fable runs only when you name it or after two runs of the same brief on the role's model fail its check. [`/keel:setup`](./skills/setup/SKILL.md) changes any of it.
 
@@ -169,6 +169,7 @@ the full rules and playbooks live in [`skills/lead/SKILL.md`](./skills/lead/SKIL
 | [`/keel:lead`](./skills/lead/SKILL.md) | default entry point for any non-trivial task. the main session also loads it on its own. |
 | [`/keel:in-your-own-words`](./skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. runs only when you type `/keel:in-your-own-words`. |
 | [`/keel:sharpen`](./skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type `/keel:sharpen`. |
+| [`/keel:reframe`](./skills/reframe/SKILL.md) | you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type `/keel:reframe`. |
 | [`/keel:how`](./skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
 | [`/keel:why`](./skills/why/SKILL.md) | you want to know why something was built this way. answers from the record, not the code: the commits and pr discussions that introduced it and each later change, and other sources when that trail is thin. cites what the authors wrote, marks its own inferences, and says what the record does not answer. |
 | [`/keel:recall`](./skills/recall/SKILL.md) | you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |
@@ -182,6 +183,7 @@ the full rules and playbooks live in [`skills/lead/SKILL.md`](./skills/lead/SKIL
 | [`/keel:setup`](./skills/setup/SKILL.md) | you want to pick which models keel uses per role. checks for the codex cli and writes `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/keel-models.md`. |
 | [`/keel:reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 | [`/keel:correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
+| [`/keel:no-prose`](./skills/no-prose/SKILL.md) | you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation. |
 | [`/keel:teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
 | [`/keel:tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
 | [`/keel:benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
@@ -243,6 +245,7 @@ unslop:            can we unslop and tighten the new changes?
 reflect:           /keel:reflect that took too long. capture what we learned so the next run doesn't
                    repeat it.
 correct:           /keel:correct
+no-prose:          /keel:no-prose
 show-me-your-work: /keel:show-me-your-work keep a decision trail i can review when i'm back.
 automate-me:       /keel:automate-me
 ```
@@ -300,7 +303,7 @@ keel changes how pstack runs, not what it teaches.
 - **Models.** Claude Code has no grok or Gemini. Review panels use Opus, Fable and Sonnet, with Sonnet in the seat that holds Gemini upstream, and `interrogate` adds a Codex lane. Swarm workers and trivial edits default to `opus` at `high`, as pstack's own Claude Code notes map them. Subagent effort uses the Agent tool's `effort` parameter instead of model-slug suffixes, and pstack's fast mode does not carry over.
 - **Shape.** The lead is a skill loaded by the main session, because running a session as an agent replaces Claude Code's own instructions. critic is read-only, ponytail keeps memory, and keel adds the git guard and the lead reminder.
 - **Removed.** The benny Slack automation pack, the `make-bot-ui` and `poteto-help` skills, Cursor's plugin manifest and the root Agent Plugins manifest, and pstack's logo and illustrations. They are Cursor-only or pstack's own branding. pstack's `docs/harness/` notes on running its Cursor names inside Claude Code are removed too, because keel translates its own text.
-- **Not yet ported.** pstack's `statechart` skill, which draws TLA+ models as charts. It needs a TLA+ toolchain and pays off only once a project uses formal verification, so [UPSTREAM.md](./UPSTREAM.md) defers it.
+- **Not yet ported.** pstack's `statechart` skill, which draws TLA+ models and Lean 4 proofs as charts. It needs a TLA+ toolchain, and Lean 4 for proofs, and pays off only once a project uses formal verification, so [UPSTREAM.md](./UPSTREAM.md) defers it.
 
 [`UPSTREAM.md`](./UPSTREAM.md) has the full translation and rename tables and how to pull future pstack changes.
 
@@ -322,7 +325,7 @@ pstack's Cursor model rule file does not carry over. Run `/keel:setup` once in C
 
 ## credits and license
 
-- **pstack** by Lauren Tan ([poteto](https://x.com/poteto)), from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) at commit `e58dd04` (pstack 0.15.44), MIT. keel's skills, playbooks, principles, references, scripts, guide and both agents are adapted from it.
+- **pstack** by Lauren Tan ([poteto](https://x.com/poteto)), from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) at commit `8b41f68` (pstack 0.15.51), MIT. keel's skills, playbooks, principles, references, scripts, guide and both agents are adapted from it.
 - **Git guardrails** by Matt Pocock, from [mattpocock/skills](https://github.com/mattpocock/skills), MIT. `hooks/git-guard.py` is adapted from it.
 - **keel's changes** by [alexnthnz](https://github.com/alexnthnz), MIT.
 

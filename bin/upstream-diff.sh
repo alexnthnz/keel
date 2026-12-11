@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-base="${BASE:-e58dd043600587dbaf58ba315e7f2b38373eeb43}"
+base="${BASE:-8b41f6814e682e6c9614ab8537724a0dc72bdc3a}"
 removed=(.cursor-plugin assets docs/guide/images docs/harness automations/benny skills/make-bot-ui skills/poteto-help skills/statechart skills/ketchup-video plugin.json)
 apply=
 if [ "${1:-}" = --apply ]; then
