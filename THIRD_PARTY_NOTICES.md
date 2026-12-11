@@ -71,7 +71,7 @@ SOFTWARE.
 ## Planning skills (mattpocock/skills)
 
 - **Author:** Matt Pocock
-- **Source:** <https://github.com/mattpocock/skills> at commit `6f7f783`, the `grilling`, `domain-modeling`, `wayfinder`, `to-spec` and `to-tickets` skills and the agent brief in `triage`
+- **Source:** <https://github.com/mattpocock/skills> at commit `de544d8`, the `grilling`, `domain-modeling`, `wayfinder`, `to-spec` and `to-tickets` skills and the agent brief in `triage`
 - **Used for:** [`skills/grilling/SKILL.md`](./skills/grilling/SKILL.md), [`skills/domain-modeling/SKILL.md`](./skills/domain-modeling/SKILL.md),
   [`skills/wayfinder/SKILL.md`](./skills/wayfinder/SKILL.md), [`skills/to-spec/SKILL.md`](./skills/to-spec/SKILL.md) and
   [`skills/to-tickets/SKILL.md`](./skills/to-tickets/SKILL.md). `grilling` keeps the upstream text and adds one marked edit.
