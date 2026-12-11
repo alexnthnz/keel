@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # To Spec
 
-> Adapted from `to-spec` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, commit `6f7f783`). Local edits: the template is replaced by a four-part one-page spec, the output is a document in the project's document home, and the user stories, implementation decisions and triage label are dropped. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+> Adapted from `to-spec` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, commit `de544d8`). Local edits: the template is replaced by a four-part one-page spec, the output is a document in the project's document home, and the user stories, implementation decisions and triage label are dropped. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 Turn the objective and what is already settled into a spec. Do not interview anyone: grilling happened before this skill runs. If a fact is missing, read the code or ask `Explore`. If a decision is missing and no prototype can settle it, write your recommended answer into the spec and name it as an assumption in your reply.
 

@@ -3,7 +3,7 @@ name: wayfinder
 description: "Plan an Initiative, too big for one agent session, as one chart of open decisions in a single document in the project's document home, and resolve them one at a time. Plans and never builds. Use for /keel:wayfinder."
 disable-model-invocation: true
 ---
-<!-- Adapted from mattpocock/skills (MIT, https://github.com/mattpocock/skills), skills/engineering/wayfinder and docs/engineering/wayfinder.md at 6f7f783. Local edits are marked "keel edit". -->
+<!-- Adapted from mattpocock/skills (MIT, https://github.com/mattpocock/skills), skills/engineering/wayfinder and docs/engineering/wayfinder.md at de544d8. Local edits are marked "keel edit". -->
 
 A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding finds that way. It does not charge at the destination.
 

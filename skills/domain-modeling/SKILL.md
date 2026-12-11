@@ -3,7 +3,7 @@ name: domain-modeling
 description: "Build and sharpen a project's domain model. Use when discussing codebase terminology, defining a glossary term, or recording a decision. Terms and decisions go to the project's decision store. Use for /keel:domain-modeling."
 disable-model-invocation: true
 ---
-<!-- Adapted from mattpocock/skills (MIT, https://github.com/mattpocock/skills), skills/engineering/domain-modeling at 6f7f783. Local edits are marked "keel edit". -->
+<!-- Adapted from mattpocock/skills (MIT, https://github.com/mattpocock/skills), skills/engineering/domain-modeling at de544d8. Local edits are marked "keel edit". -->
 
 # Domain Modeling
 
